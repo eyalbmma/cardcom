@@ -1,0 +1,32 @@
+using System.ComponentModel.DataAnnotations;
+
+public class PaymentRequest
+{
+    [Required]
+    [MinLength(1)]
+    public string CustomerName { get; set; }
+
+    [Required]
+    [Range(0.01, double.MaxValue)]
+    public decimal Amount { get; set; }
+}
+
+
+using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/payments")]
+public class PaymentsController : ControllerBase
+{
+    [HttpPost]
+    public IActionResult CalculateNetAmount([FromBody] PaymentRequest request)
+    {
+        var netAmount = request.Amount * 0.98m;
+
+        return Ok(new
+        {
+            NetAmount = netAmount
+        });
+    }
+}
+
